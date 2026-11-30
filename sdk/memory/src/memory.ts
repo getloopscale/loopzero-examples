@@ -1,5 +1,5 @@
 // #region lesson:core-create-agent-with-memory
-import { Agent, PermissionEngine, PermissionPlugin } from "@getloopscale/loopzero-sdk";
+import { Agent, PermissionEngine, PermissionPlugin } from "loopzero-sdk";
 
 /**
  * A project assistant that keeps what it learns in the working directory.

@@ -1,5 +1,5 @@
 // #region lesson:minimal
-import { Agent } from "@getloopscale/loopzero-sdk";
+import { Agent } from "loopzero-sdk";
 
 /**
  * Memory, in the fewest lines that work.

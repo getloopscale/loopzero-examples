@@ -1,6 +1,6 @@
 # The example contract
 
-This repository holds runnable examples. A sibling package, `@getloopscale/loopzero-skills`, generates agent
+This repository holds runnable examples. A sibling package, `loopzero-skills`, generates agent
 skills *from* those examples — it copies their code verbatim into a skill, so a skill can never
 teach code that does not run. That guarantee only holds if every example has the same shape: the
 same required files, the same manifest schema, the same way of marking which lines are worth
@@ -76,7 +76,7 @@ scaffolding that teaches nothing about the SDK. `tsconfig.json` therefore declar
 `include: ["src", "runtime", "tests"]` and `rootDir: "."`, so both are still type-checked.
 
 `npm run new -- <category>/<slug>` writes this tree, including the runtime copy. Two things it
-cannot decide for you and leaves failing on purpose: the exact `@getloopscale/loopzero-sdk` version to pin, and
+cannot decide for you and leaves failing on purpose: the exact `loopzero-sdk` version to pin, and
 the `package-lock.json` that `npm install` produces.
 
 ### What the driver must do
@@ -96,7 +96,7 @@ The first row is what gives CI a smoke test that needs nothing configured, and i
 
 **The runner is COPIED into every example, never imported.** It ships whole inside the generated
 skill's `example.md` so an agent finds the wiring instead of inventing it — and an
-`import { runCli } from "@getloopscale/loopzero-example-kit"` would hand that agent a framework that does not
+`import { runCli } from "loopzero-example-kit"` would hand that agent a framework that does not
 exist in its project, plus a dependency no consumer of the SDK installs.
 
 Copying is only safe while the copies are provably identical, which is what
@@ -170,7 +170,7 @@ const finished = await run.wait();
 
 ## The `skill.json` schema
 
-`skill.json` is one half of the contract between this repository and `@getloopscale/loopzero-skills` (the
+`skill.json` is one half of the contract between this repository and `loopzero-skills` (the
 schema itself lives in `../loopzero-skills/lib/skill-manifest.mjs`). Every field is required unless
 noted:
 
@@ -178,7 +178,7 @@ noted:
 |---|---|---|
 | `skill` | string | kebab-case, and must equal `loopzero-<layer>-<domain>` — e.g. `sdk/memory` declares `loopzero-sdk-memory`. The layer is in the name because a pair shares its domain, and an agent reading the name has to know which API it is about to be handed |
 | `concept` | non-empty string | what this example teaches, in one sentence |
-| `teaches` | non-empty array of strings | each entry is a `@getloopscale/loopzero-...` export subpath, e.g. `@getloopscale/loopzero-sdk/memory` — a bare package root (e.g. `@getloopscale/loopzero-sdk`) is also valid when the capability is configured through the root export, as `sdk/memory` is |
+| `teaches` | non-empty array of strings | each entry is an export subpath of an ecosystem package (the names [`exact-pin`](#exact-pin) lists), e.g. `loopzero-sdk/memory` or `loopzero/server/define` — a bare package root (e.g. `loopzero-sdk`) is also valid when the capability is configured through the root export, as `sdk/memory` is. A framework package under its former scope (`@getloopscale/loopzero-sdk/memory`) is rejected, and the error names the unscoped package to use |
 | `triggers` | non-empty array of strings | phrases that should cause an agent to reach for this skill |
 | `notCovered` | non-empty array of strings | what this example deliberately does not teach |
 | `lessons` | non-empty array of `{ id, explains }` | `id` is kebab-case and must match a lesson marker opened in the example's source (see below); `explains` is a non-empty sentence |
@@ -190,7 +190,7 @@ noted:
 Neither neighbour field may name the skill itself.
 
 A `skill.json` that fails this shape — wrong types, empty arrays where a non-empty one is
-required, an `id` that isn't kebab-case, a `teaches` entry that doesn't match the `@getloopscale/loopzero-<package>` pattern —
+required, an `id` that isn't kebab-case, a `teaches` entry that doesn't match the `loopzero-<package>` pattern —
 is reported under [`manifest`](#manifest).
 
 ## Lesson markers
@@ -326,7 +326,7 @@ is not a smaller version of "missing `strict: true`" — it's a file with no fie
 its `skill` field must equal `loopzero-<layer>-<domain>` — e.g. `sdk/memory/skill.json` must declare
 `"skill": "loopzero-sdk-memory"`.
 
-Why: `@getloopscale/loopzero-skills` reads this file to know what it's generating and where to file it. A
+Why: `loopzero-skills` reads this file to know what it's generating and where to file it. A
 manifest whose `skill` field doesn't match its own directory produces a skill filed under the
 wrong name; a manifest that's merely malformed (an empty `teaches`, a `lessons` entry missing
 `explains`) produces a skill with holes in exactly the fields a reader needs to decide whether to
@@ -361,7 +361,7 @@ is what makes that configuration checkable by a human or a CI run, on demand.
 ### `exact-pin`
 
 Every dependency or devDependency belonging to this ecosystem — `loopzero`, `create-loopzero`,
-`@getloopscale/loopzero-*` and `@getloopscale/*` — must be pinned to an exact
+`loopclaw`, every `loopzero-*`, and the platform's `@getloopscale/*` — must be pinned to an exact
 version — a bare `major.minor.patch`, optionally with a prerelease suffix (`4.61.0`,
 `4.61.0-beta.1`). Ranges (`^4.61.0`, `~4.61.0`), tags (`latest`, `next`), and workspace links are
 all rejected.
@@ -382,8 +382,8 @@ installs loopzero from npm, at a pinned version, exactly as a stranger would. A 
 means the code a reader is looking at and the code `npm install` actually resolves can silently
 diverge between the day the example was written and the day it's read.
 
-The list is by name rather than by prefix because **`loopzero` carries no scope**. A rule testing
-`@getloopscale/loopzero-` misses the framework package itself — the single dependency a `framework` example leans
+The framework packages carry no npm scope, so the list is by name: **`loopzero` has no `loopzero-`
+prefix**, and a rule testing the prefix alone misses the framework package itself — the single dependency a `framework` example leans
 on hardest. Third-party packages are deliberately excluded: pinning React would say nothing about
 what a reader installs from us.
 
@@ -445,7 +445,7 @@ Every lesson opened under `src/` must have a matching entry in `skill.json`'s `l
 
 Why: the reverse of `lesson-missing`. A lesson nobody declared is either dead — code someone
 marked for extraction and then forgot to wire into the manifest — or a sign the manifest is out of
-date with the code. Either way, `@getloopscale/loopzero-skills` has no `explains` text to generate a skill
+date with the code. Either way, `loopzero-skills` has no `explains` text to generate a skill
 section from, so the lesson would be silently dropped rather than silently included.
 
 ### `anatomy`
@@ -513,7 +513,7 @@ arrangement. It assumes `loopzero-skills` and `loopzero-examples` are checked ou
 directories on the same machine, which is true in this development environment but is not
 something a stranger cloning only `loopzero-examples` can rely on.
 
-Once `@getloopscale/loopzero-skills` is published to npm, this script is meant to become a devDependency-backed
+Once `loopzero-skills` is published to npm, this script is meant to become a devDependency-backed
 call — `npx loopzero-skills check .` or similar — with the checker resolved from `node_modules`
 like any other tool. That change waits on the package actually shipping, which in turn waits on
 `skills/` (the generated output) having something in it. Wiring CI to a checker that isn't

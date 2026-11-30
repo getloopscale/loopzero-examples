@@ -1,6 +1,6 @@
 // #region lesson:variant-declared-provider
-import { AgentBuilder } from "@getloopscale/loopzero-agents";
-import { Provider } from "@getloopscale/loopzero-sdk";
+import { AgentBuilder } from "loopzero-agents";
+import { Provider } from "loopzero-sdk";
 import { z } from "zod";
 
 /**
@@ -16,7 +16,7 @@ import { z } from "zod";
  * `declares provider "lmstudio", which is not registered`, and that refusal is deliberate: a turn
  * must never succeed against a provider the app did not ask for.
  *
- * `Provider` comes from `@getloopscale/loopzero-sdk`, not from `@getloopscale/loopzero-agents`. The builder takes the plugins;
+ * `Provider` comes from `loopzero-sdk`, not from `loopzero-agents`. The builder takes the plugins;
  * the catalog is the runtime's.
  *
  * KEYLESS PROVIDERS NEED NO KEY, and that is worth knowing because it was briefly untrue. On

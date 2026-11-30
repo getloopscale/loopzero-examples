@@ -1,7 +1,7 @@
 {
   "skill": "loopzero-sdk-claude-code-memory",
   "concept": "Whether the SDK writes memory the way the Claude Code CLI does, measured against a recording of a real session rather than against the documentation",
-  "teaches": ["@getloopscale/loopzero-sdk"],
+  "teaches": ["loopzero-sdk"],
   "triggers": [
     "claude code memory compatibility",
     "does loopzero write memory like claude code",

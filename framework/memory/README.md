@@ -26,7 +26,7 @@ npm install
 npm test          # proves it, with no credential
 ```
 
-Pinned to `@getloopscale/loopzero@0.63.0`, `@getloopscale/loopzero-agents@12.1.0` and `@getloopscale/loopzero-sdk@4.63.0`. The SDK version is
+Pinned to `loopzero@0.63.0`, `loopzero-agents@12.1.0` and `loopzero-sdk@4.63.0`. The SDK version is
 not incidental — see below.
 
 ## One setting, and where it points
@@ -45,7 +45,7 @@ and no second vocabulary: what you would pass to `Agent.create({ memory })` is w
 `directory` is the half that used to go missing. The framework accepted a memory setting and the
 durable store went somewhere else, so an app could configure a location and be quietly ignored
 ([loopzero#557](https://github.com/getloopscale/loopzero/issues/557)). It is honoured from
-`@getloopscale/loopzero-sdk@4.63.0` on, which is why this example pins that version and not an earlier one — an
+`loopzero-sdk@4.63.0` on, which is why this example pins that version and not an earlier one — an
 earlier pin would make the central lesson of this example false.
 
 Absolute, or starting with `~/`. A relative path is refused rather than resolved.

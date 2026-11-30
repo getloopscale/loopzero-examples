@@ -1,5 +1,5 @@
 // #region lesson:minimal
-import { appendFact } from "@getloopscale/loopzero-sdk/internal/memory-store";
+import { appendFact } from "loopzero-sdk/internal/memory-store";
 
 import { describeStore, divergencesFromClaudeCode } from "./claude-code-memory.js";
 

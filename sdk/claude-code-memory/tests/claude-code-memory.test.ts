@@ -13,7 +13,7 @@ import { join } from "node:path";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 
-import { memoryReadRoots } from "@getloopscale/loopzero-sdk/internal/memory-store";
+import { memoryReadRoots } from "loopzero-sdk/internal/memory-store";
 
 import { CLAUDE_CODE_LAYOUT, describeStore, divergencesFromClaudeCode } from "../src/claude-code-memory.js";
 import { KEYED_BY } from "../src/pitfalls.js";

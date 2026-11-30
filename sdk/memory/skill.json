@@ -1,7 +1,7 @@
 {
   "skill": "loopzero-sdk-memory",
   "teaches": [
-    "@getloopscale/loopzero-sdk"
+    "loopzero-sdk"
   ],
   "concept": "An agent that remembers what it learns between separate runs, in markdown files on disk",
   "triggers": [
@@ -45,7 +45,7 @@
     },
     {
       "command": "npm start -- pitfall:permissions",
-      "claims": "Constructs PermissionEngine both ways against @getloopscale/loopzero-sdk 0.1.0 and prints the outcome: an array of 1 positionally, and the refusal code for the object form. Needs no credential. It shows the object form is refused; it does not measure what a correctly built engine then permits."
+      "claims": "Constructs PermissionEngine both ways against loopzero-sdk 0.1.0 and prints the outcome: an array of 1 positionally, and the refusal code for the object form. Needs no credential. It shows the object form is refused; it does not measure what a correctly built engine then permits."
     },
     {
       "command": "npm start -- demo:poisoned",
