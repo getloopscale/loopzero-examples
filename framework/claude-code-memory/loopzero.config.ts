@@ -1,4 +1,4 @@
-import { config } from "@getloopscale/loopzero";
+import { config } from "loopzero";
 
 /**
  * The whole configuration. Routing, the agent mount and the security defaults need no entry — and

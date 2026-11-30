@@ -110,7 +110,7 @@ is a step that stops happening the first week nobody remembers it.
 
 ## These examples are the source of the agent skills
 
-An example here is not only documentation. [`@getloopscale/loopzero-skills`](https://github.com/getloopscale/loopzero-skills)
+An example here is not only documentation. [`loopzero-skills`](https://github.com/getloopscale/loopzero-skills)
 generates agent skills from this repository by **copying marked lessons of the source verbatim** —
 so a skill can never teach code that does not run, because the code in the skill is the code CI
 executed.
@@ -168,7 +168,7 @@ does — an agent has a skill for a package exactly when an example here teaches
 
 One axis per level: **layer / domain**. Unchecked entries are planned, not present.
 
-### `sdk` — `@getloopscale/loopzero-sdk`, the agent runtime
+### `sdk` — `loopzero-sdk`, the agent runtime
 
 **memory** ✅ · agents · providers · prompts · reasoning · tools · streaming · workflows · squad ·
 sessions · context · compaction · structured-output · goals · tasks · subagents · a2a · handoffs ·
@@ -188,7 +188,7 @@ starts the real `loopzero dev` and asserts over HTTP.
 
 thread · tool-calls · permission-modal (React) · chat · diffs · metrics (terminal)
 
-### `di` — `@getloopscale/loopzero-di`
+### `di` — `loopzero-di`
 
 container · di-agent · orm
 

@@ -6,7 +6,7 @@
  * than as a warning in a README nobody opens at the moment they bite.
  */
 
-import { Agent, PermissionEngine } from "@getloopscale/loopzero-sdk";
+import { Agent, PermissionEngine } from "loopzero-sdk";
 
 type Assistant = Awaited<ReturnType<typeof Agent.create>>;
 
@@ -44,7 +44,7 @@ export async function demonstrateSendReturnsHandle(
  *   WRONG, and refused at construction:
  *     new PermissionEngine({ rules: [...] })
  *
- * Measured against @getloopscale/loopzero-sdk 0.1.0 by the command below: the object form throws a
+ * Measured against loopzero-sdk 0.1.0 by the command below: the object form throws a
  * `ConfigurationError` with the code `permission_rules_not_array`. Earlier releases of the SDK
  * constructed it and stored the whole options object in the field meant to hold the array, so no
  * rule could ever match and nothing said so. The refusal is what replaced that silence.

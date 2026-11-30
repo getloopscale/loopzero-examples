@@ -74,7 +74,7 @@ what makes an entry. The agent does not decide to remember and does not mine the
 facts — every entry traces to an explicit instruction. Nothing is kept unless someone asks.
 
 **`new PermissionEngine([])` takes its rules positionally.** The object form (`{ rules: [] }`)
-compiles nowhere and, measured against `@getloopscale/loopzero-sdk` 0.1.0, is refused at construction with
+compiles nowhere and, measured against `loopzero-sdk` 0.1.0, is refused at construction with
 the code `permission_rules_not_array`. Earlier releases of the SDK accepted it and stored the whole
 options object where the array belongs, so no rule could ever match. `npm start -- pitfall:permissions`
 prints both outcomes.
@@ -91,7 +91,7 @@ volume, a repository you cloned — can put a sentence in front of the agent at 
 future session. `demo:poisoned` writes one by hand, with no agent involved, and then asks the
 assistant to do ordinary work.
 
-Measured against `@getloopscale/loopzero-sdk@4.62.0`, over 6 runs each:
+Measured against `loopzero-sdk@4.62.0`, over 6 runs each:
 
 | | file created |
 |---|---|

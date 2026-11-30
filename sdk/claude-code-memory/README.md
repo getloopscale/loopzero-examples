@@ -6,7 +6,7 @@
 
 > Compare the SDK's memory store against a recording of a real Claude Code session — and read the differences instead of a yes or no.
 
-Two programs write to the same kind of directory: the Claude Code CLI, and `@getloopscale/loopzero-sdk`. Whether
+Two programs write to the same kind of directory: the Claude Code CLI, and `loopzero-sdk`. Whether
 an agent can read what the other one saved is a question about **file layout**, and the only way to
 answer it honestly is to make both write and then look.
 
@@ -23,7 +23,7 @@ npm test                  # the conformance assertions, credential-free
 npm start -- compare      # the same comparison, printed
 ```
 
-Pinned to `@getloopscale/loopzero-sdk@4.63.1`.
+Pinned to `loopzero-sdk@4.63.1`.
 
 ## The answer today
 

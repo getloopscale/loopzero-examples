@@ -16,11 +16,11 @@
  * TWO WIRE PROTOCOLS, because the ecosystem uses both. `lmstudio` (:1234) and `llamacpp` (:8080)
  * request `POST /v1/chat/completions` with SSE frames; `ollama` (:11434) has a dedicated transport
  * and requests `POST /api/chat` with newline-delimited JSON, despite a catalog entry that says
- * `apiMode: "chat_completions"`. Both shapes were measured against @getloopscale/loopzero-sdk 4.61.0, and a
+ * `apiMode: "chat_completions"`. Both shapes were measured against loopzero-sdk 4.61.0, and a
  * server offering only the OpenAI path gets `Ollama /api/chat HTTP 404`.
  *
  * WHICH ONE TO PICK. Against the SDK alone, any of the three. Against the `loopzero` FRAMEWORK, it
- * must be `ollama`: `@getloopscale/loopzero-agents` keeps a registry of its own, far smaller than the SDK's 43,
+ * must be `ollama`: `loopzero-agents` keeps a registry of its own, far smaller than the SDK's 43,
  * and a model id it does not know is refused before any request leaves the process —
  * `Model "lmstudio/…" declares provider "lmstudio", which is not registered. Registered providers:
  * openrouter, openai, anthropic, ollama.`

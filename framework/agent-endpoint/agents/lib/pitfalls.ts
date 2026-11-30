@@ -31,7 +31,7 @@ export const AGENT_REQUEST_HEADERS = {
  * The framework routes to FEWER providers than the SDK lists, and the difference is not documented
  * in the model id you write.
  *
- * `@getloopscale/loopzero-sdk` ships a catalog of 43. `@getloopscale/loopzero-agents` keeps its own registry, and a model id
+ * `loopzero-sdk` ships a catalog of 43. `loopzero-agents` keeps its own registry, and a model id
  * whose prefix is not in it is refused before any request leaves the process:
  *
  *   Model "lmstudio/…" declares provider "lmstudio", which is not registered.
