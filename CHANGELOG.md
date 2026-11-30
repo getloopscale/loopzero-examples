@@ -4,10 +4,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
-### Changed
-
-- The three `framework/` examples install `loopzero` and `loopzero-agents` at `0.1.1`. `loopzero-sdk` stays at `0.1.0`, the version the measurements in `sdk/memory` were taken against.
-
 ### Fixed
 
 - **CI checked one example, and it was the one that no longer existed.** The typecheck matrix was a
@@ -71,6 +67,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   declaring a reading order it could not walk.
 
 ### Changed
+
+- The three `framework/` examples install `loopzero` and `loopzero-agents` at `0.1.1`. `loopzero-sdk` stays at `0.1.0`, the version the measurements in `sdk/memory` were taken against.
 
 - **Every example now installs the ecosystem at `0.1.0`.** The packages were renamed to
   `loopzero*` and their version line restarted, so the pins, the lockfiles and the
