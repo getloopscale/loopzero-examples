@@ -36,7 +36,7 @@ function neededBy(example) {
 
 /**
  * The layers, from EXAMPLE-CONTRACT.md. `framework` is excluded from scaffolding: an app has no
- * `src/` and its shape comes from `@getloopscale/loopzero`, not from a template here.
+ * `src/` and its shape comes from `loopzero`, not from a template here.
  */
 const CATEGORIES = ["sdk", "ui", "tui", "di", "plugins", "gateways"];
 
@@ -94,7 +94,7 @@ function scaffold(target) {
   const files = {
     "skill.json": JSON.stringify({
       skill: `loopzero-${category}-${slug}`,
-      teaches: ["@getloopscale/loopzero-sdk"],
+      teaches: ["loopzero-sdk"],
       concept: `TODO: what this example teaches, in one sentence`,
       triggers: [slug],
       lessons: [
@@ -120,7 +120,7 @@ function scaffold(target) {
         typecheck: "tsc --noEmit",
         test: "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
       },
-      dependencies: { "@getloopscale/loopzero-sdk": "TODO-pin-an-exact-version" },
+      dependencies: { "loopzero-sdk": "TODO-pin-an-exact-version" },
       devDependencies: { "@types/node": "^22.0.0", tsx: "^4.19.0", typescript: "^5.6.0" },
       engines: { node: ">=20" },
     }, null, 2) + "\n",
@@ -226,7 +226,7 @@ export {};
   console.log(`scaffolded ${target}
 
 Next:
-  1. pin @getloopscale/loopzero-sdk to an exact version in package.json, then npm install
+  1. pin loopzero-sdk to an exact version in package.json, then npm install
   2. write the lessons, replacing every TODO
   3. write a test naming each lesson — see sdk/memory/tests/
   4. npm start            usage prints and exits 0

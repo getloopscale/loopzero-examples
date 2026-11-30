@@ -44,7 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   two PROCESSES; this proves it between two HTTP REQUESTS, which is the shape a served agent
   actually meets. It closes `loopzero#557`: `.memory({ directory })` is forwarded to the SDK and
   honoured, so an app can say where its store lives and be obeyed. The example pins
-  `@getloopscale/loopzero-sdk@4.63.0` because an earlier pin would make its central lesson false.
+  `loopzero-sdk@4.63.0` because an earlier pin would make its central lesson false.
 - **The proof is stronger than the SDK half's, because the provider is fake.** A stub records every
   request body the SDK sent, so the suite asserts on the PROMPT rather than on a reply: a fact
   learned in one request appearing in the next request's messages proves recall crossed the
@@ -69,7 +69,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Changed
 
 - **Every example now installs the ecosystem at `0.1.0`.** The packages were renamed to
-  `@getloopscale/loopzero*` and their version line restarted, so the pins, the lockfiles and the
+  `loopzero*` and their version line restarted, so the pins, the lockfiles and the
   version each lesson says it was measured against all moved together.
 - **The framework examples declare `vite` and `@vitejs/plugin-react`.** The framework lists its build
   toolchain as optional peers, and `loopzero dev` refuses to start without it.
@@ -84,7 +84,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   phrased as what the reader will be able to do, and one blockquote line that works with no
   context around it. The reader is usually an agent and usually arrives in the middle, so the
   first thing on the page is where the other examples are. Enforced by `readme-format`.
-- **Both examples pin `@getloopscale/loopzero-sdk@4.63.0`** and install it fresh from the registry: 6/6 in
+- **Both examples pin `loopzero-sdk@4.63.0`** and install it fresh from the registry: 6/6 in
   `sdk/memory`, typecheck clean in both. The version numbers inside the prose were left alone —
   they record what was measured against which release, and bumping a measurement's version
   fabricates a measurement nobody ran.
@@ -147,7 +147,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Changed
 
-- `framework/agent-endpoint` is pinned to `@getloopscale/loopzero@0.62.1` and `@getloopscale/loopzero-sdk@4.62.0` (was 0.59.0 /
+- `framework/agent-endpoint` is pinned to `loopzero@0.62.1` and `loopzero-sdk@4.62.0` (was 0.59.0 /
   4.61.0). Every assertion passed unchanged across both bumps, which is the answer to "did the
   release rot the example" that no typecheck can give. This is now a standing arrangement: the
   framework session runs this example's `npm test` before cutting a release, and a failure is a
@@ -205,15 +205,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - The provider to impersonate is `lmstudio` or `llamacpp`, not `ollama`. Ollama's catalog entry says
   `apiMode: "chat_completions"` and looks like the obvious choice, but measured against
-  `@getloopscale/loopzero-sdk` 4.61.0 it has a dedicated transport that requests `POST /api/chat` — a server
+  `loopzero-sdk` 4.61.0 it has a dedicated transport that requests `POST /api/chat` — a server
   offering only `/v1/chat/completions` gets `Ollama /api/chat HTTP 404`. The other two were measured
   the same way and do request the OpenAI path.
 - Ecosystem dependencies that escaped `exact-pin`: `loopzero`, `create-loopzero` and `@getloopscale/*` are
-  now pinned exactly like `@getloopscale/loopzero-*`. The framework package has no scope, so the old prefix test
-  did not see it.
+  now pinned exactly like `loopzero-*`. The framework package's name has no `loopzero-` prefix, so the
+  old prefix test did not see it.
 
 - The claim that `new PermissionEngine({ rules: [] })` produces a crash. Measured against
-  `@getloopscale/loopzero-sdk` 4.61.0 by `npm start -- pitfall:permissions`: it does not throw. It stores the
+  `loopzero-sdk` 4.61.0 by `npm start -- pitfall:permissions`: it does not throw. It stores the
   whole options object in the field meant to hold the array, so no rule can ever match — a silent
   no-op wearing the shape of a configured gate, which is worse than the crash we described. The
   README, `verify-permissions.ts` and the manifest's evidence all said "crash" and now say what

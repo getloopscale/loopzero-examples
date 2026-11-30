@@ -1,5 +1,5 @@
 // #region lesson:core-memory-on-an-agent-file
-import { AgentBuilder } from "@getloopscale/loopzero-agents";
+import { AgentBuilder } from "loopzero-agents";
 import { z } from "zod";
 
 /**
@@ -23,7 +23,7 @@ export default AgentBuilder.create()
     //
     // This is the half that used to go missing. The framework accepted a memory setting and the
     // durable store went somewhere else, so an app could configure a location and be quietly
-    // ignored (loopzero#557). It is honoured from `@getloopscale/loopzero-sdk@4.63.0` on, which is why this
+    // ignored (loopzero#557). It is honoured from `loopzero-sdk@4.63.0` on, which is why this
     // example pins that version and not an earlier one.
     //
     // Absolute, or starting with `~/`. A relative path is REFUSED rather than resolved, because

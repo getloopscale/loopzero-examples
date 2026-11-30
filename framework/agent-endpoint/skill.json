@@ -1,9 +1,9 @@
 {
   "skill": "loopzero-framework-agent-endpoint",
   "teaches": [
-    "@getloopscale/loopzero",
-    "@getloopscale/loopzero-agents",
-    "@getloopscale/loopzero-sdk"
+    "loopzero",
+    "loopzero-agents",
+    "loopzero-sdk"
   ],
   "concept": "An agent is a file, and the file's path is its HTTP route — nothing registers it",
   "triggers": [

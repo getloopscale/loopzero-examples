@@ -170,7 +170,7 @@ test("lesson variant-declared-provider: declaring the catalog is what makes a pr
 });
 
 test("lesson pitfall-provider-registry: an undeclared provider prefix is refused", async () => {
-  // The SDK's catalog has 43 providers; `@getloopscale/loopzero-agents` keeps its own, much smaller registry, and
+  // The SDK's catalog has 43 providers; `loopzero-agents` keeps its own, much smaller registry, and
   // refuses an unknown prefix before any request leaves the process. Measured here rather than
   // asserted, because the readable failure is the whole value of the lesson.
   const rogue = await startServer("lmstudio/lmstudio-community/default");
@@ -194,7 +194,7 @@ test("lesson pitfall-provider-registry: an undeclared provider prefix is refused
 /**
  * The boot says nothing about these routes — which is the claim, not the wish.
  *
- * `@getloopscale/loopzero@0.64` makes `undeclaredRoutes` refuse by default and gives agent entries a named refusal
+ * `loopzero@0.64` makes `undeclaredRoutes` refuse by default and gives agent entries a named refusal
  * at boot. The framework maintainer measured that the gate governs a DIFFERENT surface — entries
  * passed to `LoopZeroApp.create`, not files under `agents/` served by `mountAgent` — and that the boot
  * notice is emitted only for the former. These examples are the latter.
