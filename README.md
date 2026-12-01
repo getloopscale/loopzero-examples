@@ -1,13 +1,32 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/loopzero-logo-on-dark.svg">
-    <img src="./assets/loopzero-logo-on-light.svg" alt="LoopZero" height="40">
-  </picture>
+  <img src="./assets/loopzero-examples-header.png" alt="LoopZero examples, runnable examples pinned from npm. 5 examples, installed from npm, typechecked and run." width="100%">
 </p>
 
-# loopzero examples
+<h1 align="center">Examples that install LoopZero the way a stranger does.</h1>
 
-Runnable examples for the loopzero ecosystem. One directory per documented capability.
+<p align="center">
+  Runnable examples for LoopZero, one directory per documented capability.<br>
+  Each one installs from npm at a pinned version, and CI typechecks and runs it with no secret anywhere.
+</p>
+
+<p align="center">
+  <a href="#how-to-run-one"><strong>How to run one</strong></a> ·
+  <a href="#the-map"><strong>The map</strong></a> ·
+  <a href="#status"><strong>Status</strong></a> ·
+  <a href="#what-an-example-here-owes-the-reader"><strong>What an example owes</strong></a>
+</p>
+
+<p align="center">
+  <a href="#status"><img alt="Status" src="https://img.shields.io/badge/status-beta-C4E34F?style=flat-square&labelColor=111415"></a>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>5</strong><br>examples</td>
+    <td align="center"><strong>npm</strong><br>pinned versions</td>
+    <td align="center"><strong>0</strong><br>secrets needed to run them</td>
+  </tr>
+</table>
 
 **Every example installs loopzero from npm, at a pinned version, exactly as a stranger would.**
 None of them link to a local checkout. That is the point: an example that resolves through a
