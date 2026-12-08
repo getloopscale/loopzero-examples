@@ -74,7 +74,7 @@ what makes an entry. The agent does not decide to remember and does not mine the
 facts — every entry traces to an explicit instruction. Nothing is kept unless someone asks.
 
 **`new PermissionEngine([])` takes its rules positionally.** The object form (`{ rules: [] }`)
-compiles nowhere and, measured against `loopzero-sdk` 0.1.0, is refused at construction with
+compiles nowhere and, measured against `loopzero-sdk` 0.1.0 and again on 0.4.1, is refused at construction with
 the code `permission_rules_not_array`. Earlier releases of the SDK accepted it and stored the whole
 options object where the array belongs, so no rule could ever match. `npm start -- pitfall:permissions`
 prints both outcomes.
