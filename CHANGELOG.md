@@ -68,6 +68,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Changed
 
+- The three `framework/` examples install `loopzero` 0.7.1 and `loopzero-agents` 0.4.0, released on 2026-12-09. Their tests pass on them (6, 4 and 8 cases).
+
 - The examples install `loopzero` 0.6.0, `loopzero-agents` 0.3.0 and `loopzero-sdk` 0.4.1, released on 2026-12-08. Every example's tests pass on them, and `npm start -- pitfall:permissions` in `sdk/memory` prints the same two outcomes as on 0.1.0.
 
 - The three `framework/` examples install `loopzero` and `loopzero-agents` at `0.2.0`, released on 2026-12-04. `loopzero-sdk` stays at `0.1.0`, the version the measurements in `sdk/memory` were taken against.
