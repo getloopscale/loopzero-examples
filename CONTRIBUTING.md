@@ -1,4 +1,4 @@
-# The example contract
+# Contributing: the example contract
 
 This repository holds runnable examples. A sibling package, `loopzero-skills`, generates agent
 skills *from* those examples — it copies their code verbatim into a skill, so a skill can never

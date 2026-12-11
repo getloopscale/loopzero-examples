@@ -4,7 +4,7 @@
  *
  *   npm run check:structure
  *
- * `../loopzero-skills` already validates each example against EXAMPLE-CONTRACT.md: required files,
+ * `../loopzero-skills` already validates each example against CONTRIBUTING.md: required files,
  * the manifest schema, the pinned dependency, lesson syntax, driver drift. This does NOT repeat
  * any of that. It answers the questions that live BETWEEN examples, which no per-example check can
  * see:
@@ -13,7 +13,7 @@
  *   index-stale       llms.txt still matches the examples on disk
  *   dangling-neighbour  a `seeAlso` / `requires` names an example that exists
  *
- * The third is the one worth explaining. EXAMPLE-CONTRACT.md says of the neighbour fields: *"an
+ * The third is the one worth explaining. CONTRIBUTING.md says of the neighbour fields: *"an
  * agent that cannot reach the adjacent skill writes the adjacent code from memory, which is the
  * failure the corpus exists to prevent."* Nothing enforced it, so a manifest could name a
  * neighbour nobody had written — and the corpus would report a reading order it could not walk.

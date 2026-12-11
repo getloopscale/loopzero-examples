@@ -142,7 +142,7 @@ they are the most valuable prose in this repository, and the generator carries t
 restating them. Write the pitfall where it bit you.
 
 Two artifacts make an example extractable: a `skill.json` manifest, and `#region lesson:<id>` markers
-around the code that teaches. Both are specified in **[EXAMPLE-CONTRACT.md](EXAMPLE-CONTRACT.md)**,
+around the code that teaches. Both are specified in **[CONTRIBUTING.md](CONTRIBUTING.md)**,
 along with the 19 rules the checker enforces, each documented under the name its failure message
 prints.
 
@@ -200,7 +200,7 @@ observability · mcp · sandbox · filesystem · acp · skills · errors
 deploy-targets
 
 A framework example is a whole app, so it has [its own
-anatomy](EXAMPLE-CONTRACT.md#the-framework-anatomy) rather than the library one — and its test
+anatomy](CONTRIBUTING.md#the-framework-anatomy) rather than the library one — and its test
 starts the real `loopzero dev` and asserts over HTTP.
 
 ### `ui` · `tui` — the agent surfaces

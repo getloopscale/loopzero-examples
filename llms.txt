@@ -20,5 +20,5 @@ verbatim. Read the README first, then the file the lesson names.
 
 ## Contract
 
-- [EXAMPLE-CONTRACT.md](EXAMPLE-CONTRACT.md): the shape every example above must have, and the
+- [CONTRIBUTING.md](CONTRIBUTING.md): the shape every example above must have, and the
   name of the checker rule that fires when one does not

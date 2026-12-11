@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const INDEX = join(ROOT, "llms.txt");
 
-/** The closed layer vocabulary, in reading order. Mirrors EXAMPLE-CONTRACT.md § category. */
+/** The closed layer vocabulary, in reading order. Mirrors CONTRIBUTING.md § category. */
 const LAYERS = ["sdk", "framework", "ui", "tui", "di", "plugins", "gateways"];
 
 const LAYER_TITLES = {
@@ -96,7 +96,7 @@ export function renderIndex(examples) {
   lines.push(
     "## Contract",
     "",
-    "- [EXAMPLE-CONTRACT.md](EXAMPLE-CONTRACT.md): the shape every example above must have, and the",
+    "- [CONTRIBUTING.md](CONTRIBUTING.md): the shape every example above must have, and the",
     "  name of the checker rule that fires when one does not",
     "",
   );
